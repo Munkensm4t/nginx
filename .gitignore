@@ -1,0 +1,6 @@
+letsencrypt/
+letsencrypt_lib/
+certs/
+nginx/html/.well-known/
+*.bak
+.DS_Store

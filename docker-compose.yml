@@ -1,0 +1,19 @@
+# Docker Compose file for aldep.online nginx reverse-proxy
+# Note: modern docker-compose CLI (v2) ignores the top-level "version" key.
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: reverse-proxy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    # Bind mounts (host -> container)
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/html:/usr/share/nginx/html:ro
+    networks:
+      - nginx-net
+
+networks:
+  nginx-net:
+    driver: bridge
